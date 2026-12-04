@@ -165,9 +165,9 @@ export function TeamWizard({ defaultTrack, email, paidFirst = false, defaultRefe
 
       <fieldset hidden={step !== 1} className="space-y-8">
         <legend className="mb-2 font-display text-3xl font-bold">Team members</legend>
-        <p className="text-muted">A team is two people: the founder and the co-founder. Both are invited to the Grand Finale and receive a certificate.</p>
+        <p className="text-muted">A team is one or two people: the founder, and an optional co-founder. Both are invited to the Grand Finale and receive a certificate.</p>
         <Member prefix="founder" title="Lead (founder)" errors={errors} required />
-        <Member prefix="cofounder" title="Co-lead" errors={errors} required />
+        <Member prefix="cofounder" title="Co-lead (optional)" errors={errors} />
       </fieldset>
 
       <fieldset hidden={step !== 2} className="space-y-6">

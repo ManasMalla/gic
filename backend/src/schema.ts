@@ -27,7 +27,7 @@ export const teamSchema = z.object({
   address: text(200),
   cityState: text(100),
   founder: person,
-  cofounder: person,
+  cofounder: optionalPerson, // optional: a team can be one person
   member3: optionalPerson,
   member4: optionalPerson,
   member5: optionalPerson,

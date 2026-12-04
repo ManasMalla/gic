@@ -77,10 +77,10 @@ async function Body({ searchParams }: { searchParams: Promise<Q> }) {
           <span />
           {(["founder", "cofounder"] as const).map((p) => (
             <div key={p} className="space-y-3 rounded-xl border border-line p-4 sm:col-span-1">
-              <p className="font-bold">{p === "founder" ? "Lead" : "Co-lead"}</p>
-              <Field name={`${p}Name`} label="Name" required /><Field name={`${p}Course`} label="Course & year" required />
-              <Field name={`${p}Email`} label="Email" type="email" required /><Field name={`${p}Phone`} label="Mobile (digits)" required />
-              <label className="text-sm font-semibold">Gender<select name={`${p}Gender`} required className={`${select} mt-1 block w-full`}><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="prefer-not-to-say">Prefer not to say</option></select></label>
+              <p className="font-bold">{p === "founder" ? "Lead" : "Co-lead (optional)"}</p>
+              <Field name={`${p}Name`} label="Name" required={p === "founder"} /><Field name={`${p}Course`} label="Course & year" required={p === "founder"} />
+              <Field name={`${p}Email`} label="Email" type="email" required={p === "founder"} /><Field name={`${p}Phone`} label="Mobile (digits)" required={p === "founder"} />
+              <label className="text-sm font-semibold">Gender<select name={`${p}Gender`} required={p === "founder"} className={`${select} mt-1 block w-full`}>{p !== "founder" && <option value="">—</option>}<option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="prefer-not-to-say">Prefer not to say</option></select></label>
             </div>
           ))}
           <div className="sm:col-span-2"><button className={btn}>Create application</button></div>

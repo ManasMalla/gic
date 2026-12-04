@@ -40,7 +40,7 @@ export const stepSchemas = {
   }),
   members: z.object({
     founder: member,
-    cofounder: member,
+    cofounder: optionalMember, // optional: a team can be one person
     member3: optionalMember,
     member4: optionalMember,
     member5: optionalMember, // Senior Track only (teams of up to 6)

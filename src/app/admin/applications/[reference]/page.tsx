@@ -77,7 +77,7 @@ async function Body({ params, searchParams }: { params: Promise<{ reference: str
             <input type="hidden" name="reference" value={a.reference} />
             {slots.map((k) => {
               const p = a.data?.[k] ?? {};
-              const required = k === "founder" || k === "cofounder";
+              const required = k === "founder";
               return (
                 <fieldset key={k} className="rounded-card border border-line p-4">
                   <legend className="px-2 text-sm font-bold">{SLOT_LABEL[k]}{required ? "" : p.email || p.name ? "" : " (new)"}</legend>

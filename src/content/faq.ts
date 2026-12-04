@@ -55,7 +55,7 @@ export const faq: FaqGroup[] = [
       {
         "q": "How many members can be there in a team?",
         "a": [
-          "Every team has exactly two members: a founder and a co-founder, on both tracks."
+          "A team is one or two people on both tracks: a founder, and an optional co-founder. You can apply on your own."
         ]
       },
       {
@@ -79,13 +79,13 @@ export const faq: FaqGroup[] = [
       {
         "q": "Can a team have more than two members?",
         "a": [
-          "No. A team is limited to two people: the founder and the co-founder. Both will be invited to participate in the Grand Finale at GITAM Hyderabad."
+          "No. A team is limited to two people: the founder and an optional co-founder. Both (or the founder, if applying alone) will be invited to participate in the Grand Finale at GITAM Hyderabad."
         ]
       },
       {
         "q": "What if my team has more than 2 members?",
         "a": [
-          "Registration is limited to two people. Choose the founder and the co-founder who will carry the idea forward and register them together."
+          "Registration is limited to two people. Choose the founder and, if you want one, the co-founder who will carry the idea forward."
         ]
       },
     ]

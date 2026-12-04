@@ -53,7 +53,7 @@ export const process: ProcessGroup[] = [
         title: "Register your team",
         body: [
           "Sign in with Google at gic.gitam.edu/register and add your team and members.",
-          "Every team is two people: a founder and a co-founder.",
+          "A team is one or two people: a founder and an optional co-founder.",
           "Registration closes on 31 December 2026.",
         ],
       },

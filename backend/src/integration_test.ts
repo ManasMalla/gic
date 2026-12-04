@@ -520,6 +520,16 @@ Deno.test({
       await admin(`/api/staff/users/${encodeURIComponent(core)}`, { method: "DELETE" });
     });
 
+    await t.step("a team can be one person: founder only registers, a third member is refused", async () => {
+      const solo = `onlyone-${tag}@example.com`;
+      const post = (b: unknown) => run("/api/applications", { method: "POST", headers: { ...as(solo), "content-type": "application/json" }, body: JSON.stringify(b) });
+      assertEquals((await post({ ...teamData("main", solo), member3: person("Extra", `x3-${tag}@example.com`) })).status, 422);
+      const res = await post({ ...teamData("main", solo), cofounder: blank });
+      assertEquals(res.status, 201);
+      const ref = (await res.json()).reference as string;
+      assertEquals((await prisma.applicationContact.findMany({ where: { application: { reference: ref } }, orderBy: { role: "asc" } })).map((c) => c.role), ["founder", "owner"]);
+    });
+
     await t.step("an unmatched payment from my own email is visible to me (so the site can show Pay now as already done)", async () => {
       const email = `paidfirst-${tag}@example.com`;
       assertEquals((await run("/api/me/payment", { headers: as(email) }).then((r) => r.json())).pending, null);

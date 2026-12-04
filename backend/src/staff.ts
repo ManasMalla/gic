@@ -336,9 +336,9 @@ async function updateMembers(reference: string, raw: unknown, actor: string): Pr
   const seen = new Map<string, string>();
   SLOTS.forEach((k, i) => {
     const p = slots[k];
-    const required = k === "founder" || k === "cofounder";
+    const required = k === "founder"; // the co-founder is optional: a team can be one person
     if (!required && isBlank(p)) return;
-    if (!required && i + 1 > maxMembers && !(legacy[k]?.name || legacy[k]?.email)) errors[`${k}.name`] = "A team is the founder and co-founder only";
+    if (!required && i + 1 > maxMembers && !(legacy[k]?.name || legacy[k]?.email)) errors[`${k}.name`] = "A team is a founder and an optional co-founder only";
     if (!p.name) errors[`${k}.name`] ??= "Name is required";
     if (!z.email().safeParse(p.email).success) errors[`${k}.email`] = "Enter a valid email address";
     if (!/^\d{10,15}$/.test(p.phone)) errors[`${k}.phone`] = "Mobile must be 10–15 digits";

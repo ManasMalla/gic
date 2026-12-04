@@ -1,5 +1,5 @@
-import { Contact } from "@/components/sections/contact";
-import { Stories } from "@/components/sections/stories";
+// import { Contact } from "@/components/sections/contact"; // PLACEHOLDER: coordinator names/phones in content/home.ts (contactPeople)
+// import { Stories } from "@/components/sections/stories"; // PLACEHOLDER: testimonials in content/home.ts (stories)
 import { About } from "@/components/sections/about";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Experience } from "@/components/sections/experience";
@@ -25,12 +25,12 @@ export default function HomePage() {
       <Timeline />
       <Themes />
       <Experience />
-      <Stories />
+      {/* <Stories /> PLACEHOLDER: 6 "[Placeholder]" testimonials. Restore once real quotes are in content/home.ts */}
       <Videos />
       <Partners />
       <Faq />
       <CtaBand />
-      <Contact />
+      {/* <Contact /> PLACEHOLDER: 4 coordinator cards. Restore once real names/phones are in content/home.ts */}
       <Gallery />
     </>
   );
